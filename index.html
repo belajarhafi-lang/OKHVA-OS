@@ -3,68 +3,130 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OKHVA RUNNER</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#080d18;color:white;
- font-family:Arial;text-align:center;padding:25px 15px
+ margin:0;background:radial-gradient(circle at 50% 35%,#202b55,#080d1b 65%);
+ color:white;font-family:Arial,sans-serif;min-height:100vh;
+ display:flex;justify-content:center;padding:25px 15px
 }
-h1{color:#50e3c2;letter-spacing:4px}
+.app{width:100%;max-width:430px;text-align:center}
+.top{display:flex;justify-content:space-between;color:#9daed5;font-size:12px}
+h1{font-size:27px;letter-spacing:4px;margin:32px 0 7px}
+.sub{font-size:11px;letter-spacing:3px;color:#8497c5}
+.stage{
+ height:310px;display:flex;align-items:center;justify-content:center;
+ position:relative;overflow:hidden
+}
+.glow{
+ position:absolute;width:220px;height:220px;border-radius:50%;
+ background:#657bff33;filter:blur(35px)
+}
+.panda{width:230px;position:relative;z-index:1;
+ animation:float 2.4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(5px)}50%{transform:translateY(-13px)}}
+.armL{transform-origin:65px 170px;animation:wave 2s ease-in-out infinite}
+.armR{transform-origin:165px 170px;animation:wave 2s ease-in-out infinite reverse}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-17deg)}}
+.eye{animation:blink 4s infinite}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}
+.mood{font-size:23px;font-weight:bold}
+.status{font-size:12px;color:#9baed3;margin-top:8px}
 .card{
- max-width:370px;margin:20px auto;padding:25px;
- background:#142137;border-radius:28px
+ background:linear-gradient(145deg,#192746,#111a30);
+ border:1px solid #344878;border-radius:23px;padding:22px;margin-top:23px;
+ box-shadow:0 10px 35px #0005
 }
-#panda{
- font-size:110px;display:block;
- animation:bounce 1.5s infinite ease-in-out
-}
-@keyframes bounce{
- 0%,100%{transform:translateY(0) rotate(0)}
- 50%{transform:translateY(-15px) rotate(4deg)}
-}
-#mood{font-size:22px;color:#50e3c2;margin:12px}
-button{
- border:0;border-radius:14px;padding:12px;
- margin:5px;background:#263b55;color:white;
- font-size:15px;cursor:pointer
-}
-button:active{background:#50e3c2;color:#08101b}
-.time{font-size:38px;margin:15px}
-.footer{color:#8090a8;font-size:12px}
+.label{font-size:11px;color:#9aadd5;letter-spacing:2px}
+.bpm{font-size:52px;font-weight:bold;margin:10px}
+.unit{font-size:12px;color:#9aadd5}
+.connection{font-size:11px;color:#ffc66e;margin-top:15px}
+.footer{font-size:10px;color:#63769f;margin-top:25px;letter-spacing:2px}
 </style>
 </head>
 <body>
-<h1>OKHVA RUNNER</h1>
-<div class="card">
- <div class="footer">YOUR PERSONAL PANDA 🐼</div>
- <span id="panda">🐼</span>
- <div id="mood">😊 Panda sedang bahagia!</div>
- <p>Pilih mood panda:</p>
- <button onclick="setMood('😊','Panda sedang bahagia!')">😊 Senang</button>
- <button onclick="setMood('😴','Panda sedang mengantuk!')">😴 Tidur</button>
- <button onclick="setMood('😢','Panda sedang sedih!')">😢 Sedih</button>
- <button onclick="setMood('😡','Panda sedang kesal!')">😡 Kesal</button>
- <button onclick="setMood('🥳','Panda penuh semangat!')">🥳 Semangat</button>
- <div class="time" id="clock">00:00</div>
- <div class="footer">OKHVA · YOUR MOOD COMPANION</div>
+<div class="app">
+ <div class="top"><span>● OKHVA SYSTEM</span><span id="clock">--:--</span></div>
+ <h1>OKHVA RUNNER</h1>
+ <div class="sub">YOUR LITTLE COMPANION</div>
+
+ <div class="stage">
+  <div class="glow"></div>
+  <svg class="panda" viewBox="0 0 230 250" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <linearGradient id="fur" x2="0" y2="1">
+     <stop stop-color="#fff"/><stop offset="1" stop-color="#cbd5ed"/>
+    </linearGradient>
+   </defs>
+   <!-- ears -->
+   <circle cx="58" cy="57" r="30" fill="#171b2c"/>
+   <circle cx="172" cy="57" r="30" fill="#171b2c"/>
+   <!-- body -->
+   <ellipse cx="115" cy="190" rx="68" ry="55" fill="url(#fur)"/>
+   <ellipse cx="115" cy="194" rx="30" ry="35" fill="#f4f6ff"/>
+   <!-- arms -->
+   <g class="armL"><ellipse cx="53" cy="173" rx="21" ry="38" fill="#202638" transform="rotate(25 53 173)"/></g>
+   <g class="armR"><ellipse cx="177" cy="173" rx="21" ry="38" fill="#202638" transform="rotate(-25 177 173)"/></g>
+   <!-- face -->
+   <circle cx="115" cy="105" r="75" fill="url(#fur)"/>
+   <!-- eye patches -->
+   <ellipse cx="83" cy="103" rx="22" ry="30" fill="#202638" transform="rotate(25 83 103)"/>
+   <ellipse cx="147" cy="103" rx="22" ry="30" fill="#202638" transform="rotate(-25 147 103)"/>
+   <!-- eyes -->
+   <g class="eye">
+    <ellipse cx="88" cy="105" rx="7" ry="10" fill="white"/>
+    <ellipse cx="142" cy="105" rx="7" ry="10" fill="white"/>
+    <circle cx="90" cy="107" r="4" fill="#151a28"/>
+    <circle cx="144" cy="107" r="4" fill="#151a28"/>
+   </g>
+   <!-- cheeks -->
+   <ellipse cx="65" cy="133" rx="11" ry="6" fill="#ff9cae" opacity=".65"/>
+   <ellipse cx="165" cy="133" rx="11" ry="6" fill="#ff9cae" opacity=".65"/>
+   <!-- nose and smile -->
+   <ellipse cx="115" cy="127" rx="8" ry="6" fill="#171b29"/>
+   <path d="M115 133 Q105 146 96 136 M115 133 Q125 146 134 136"
+    fill="none" stroke="#252b3c" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+ </div>
+
+ <div class="mood" id="mood">Senang menemanimu!</div>
+ <div class="status" id="status">Panda siap menemani aktivitasmu ❤️</div>
+
+ <div class="card">
+  <div class="label">HEART RATE</div>
+  <div class="bpm" id="bpm">--</div>
+  <div class="unit">BPM</div>
+  <div class="connection" id="connection">● MENUNGGU SENSOR JAM</div>
+ </div>
+ <div class="footer">OKHVA RUNNER · COMPANION MODE</div>
 </div>
 <script>
-function setMood(face,message){
- const panda=document.getElementById('panda');
- panda.textContent=face;
- document.getElementById('mood').textContent=message;
- panda.style.animation='none';
- void panda.offsetWidth;
- panda.style.animation='bounce 1.5s infinite ease-in-out';
-}
 function updateClock(){
- document.getElementById('clock').textContent=
- new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+ document.getElementById("clock").textContent=
+ new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
 }
-updateClock();
-setInterval(updateClock,1000);
+setInterval(updateClock,1000);updateClock();
+
+window.OKHVA={
+ receiveHeartRate(value,activity){
+  const bpm=Number(value);
+  if(!Number.isFinite(bpm)||bpm<30||bpm>240)return;
+  document.getElementById("bpm").textContent=bpm;
+  document.getElementById("connection").textContent="● DATA DITERIMA";
+  if(activity==="active"||bpm>=120){
+   document.getElementById("mood").textContent="Semangat!";
+   document.getElementById("status").textContent="Kamu terlihat sedang aktif!";
+  }else if(bpm<60){
+   document.getElementById("mood").textContent="Mode santai";
+   document.getElementById("status").textContent="Panda menemanimu beristirahat";
+  }else{
+   document.getElementById("mood").textContent="Senang menemanimu!";
+   document.getElementById("status").textContent="Tetap semangat hari ini ❤️";
+  }
+ }
+};
 </script>
 </body>
 </html>
