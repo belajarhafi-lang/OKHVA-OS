@@ -2,39 +2,44 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OKHVA OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OKHVA RUNNER</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif;text-align:center;padding:35px 18px}
-h1{font-size:36px;color:#50e3c2;margin-top:30px}
-p{color:#aab5c7}
-.panel{max-width:380px;margin:25px auto;background:#151e30;padding:25px;border-radius:22px}
-.time{font-size:48px;font-weight:bold;margin:15px}
-.item{padding:15px;margin:10px 0;background:#202d43;border-radius:12px}
-small{color:#50e3c2}
+body{margin:0;background:#080d18;color:white;font-family:Arial;text-align:center;padding:25px}
+h1{color:#50e3c2;letter-spacing:3px}
+.sub{color:#8493aa;font-size:12px}
+.watch{max-width:360px;margin:25px auto;background:#111c2d;border:2px solid #263b50;border-radius:35px;padding:25px}
+.time{font-size:55px;font-weight:bold;margin:20px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:#1c2b40;padding:23px 8px;border-radius:20px}
+.emoji{font-size:30px}
+.tile p{margin:8px 0 0;color:#50e3c2}
+.footer{color:#687b94;font-size:11px;margin-top:25px}
 </style>
 </head>
 <body>
-<h1>OKHVA OS</h1>
-<p>Smart Watch Interface</p>
-<div class="panel">
-  <small>SELAMAT DATANG</small>
-  <div class="time" id="clock">00:00</div>
-  <div class="item">❤️ Detak Jantung<br><small>Menunggu perangkat</small></div>
-  <div class="item">👟 Aktivitas<br><small>Menunggu perangkat</small></div>
-  <div class="item">🔋 Baterai<br><small>Belum terhubung</small></div>
-  <div class="item">⚙️ Pengaturan</div>
+<h1>OKHVA</h1>
+<div class="sub">RUNNER · SMART WATCH INTERFACE</div>
+<div class="watch">
+ <div class="sub">LOCAL TIME</div>
+ <div class="time" id="clock">00:00</div>
+ <div class="grid">
+  <div class="tile"><div class="emoji">❤️</div>Heart Rate<p>-- BPM</p></div>
+  <div class="tile"><div class="emoji">👟</div>Steps<p>0 Steps</p></div>
+  <div class="tile"><div class="emoji">😴</div>Sleep<p>-- Hours</p></div>
+  <div class="tile"><div class="emoji">🔋</div>Battery<p>-- %</p></div>
+  <div class="tile"><div class="emoji">🏃</div>Workout<p>Ready</p></div>
+  <div class="tile"><div class="emoji">⚙️</div>Settings<p>Open</p></div>
+ </div>
 </div>
-<p>OKHVA PROJECT · 2026</p>
+<div class="footer">OKHVA RUNNER · VERSION 1.0</div>
 <script>
-function updateClock(){
- const d=new Date();
+function clock(){
  document.getElementById('clock').textContent=
- d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+ new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
 }
-updateClock();
-setInterval(updateClock,1000);
+clock();setInterval(clock,1000);
 </script>
 </body>
 </html>
