@@ -3,130 +3,178 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
 <title>OKHVA RUNNER</title>
 <style>
+:root {
+  --bg:#101827; --panel:#1b2739; --muted:#91a0b5;
+  --white:#f4f7fb; --mint:#76e5c1; --blue:#82b7ff;
+}
 *{box-sizing:border-box}
 body{
- margin:0;background:radial-gradient(circle at 50% 35%,#202b55,#080d1b 65%);
- color:white;font-family:Arial,sans-serif;min-height:100vh;
- display:flex;justify-content:center;padding:25px 15px
+  margin:0;background:radial-gradient(circle at 50% -10%,#293c57 0,#101827 48%);
+  color:var(--white);font-family:Inter,system-ui,Arial,sans-serif;
+  min-height:100vh;padding:24px 16px 40px;
 }
-.app{width:100%;max-width:430px;text-align:center}
-.top{display:flex;justify-content:space-between;color:#9daed5;font-size:12px}
-h1{font-size:27px;letter-spacing:4px;margin:32px 0 7px}
-.sub{font-size:11px;letter-spacing:3px;color:#8497c5}
-.stage{
- height:310px;display:flex;align-items:center;justify-content:center;
- position:relative;overflow:hidden
+.app{max-width:490px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.brand{font-size:19px;font-weight:850;letter-spacing:2px}
+.brand span{color:var(--mint)}
+.status{font-size:11px;color:var(--muted);background:#ffffff0c;padding:8px 11px;border-radius:20px}
+.dot{display:inline-block;width:7px;height:7px;background:#f4b75d;border-radius:50%;margin-right:6px}
+.greeting{color:var(--muted);font-size:13px}
+h1{font-size:27px;margin:5px 0 20px;letter-spacing:-.7px}
+.panda-card{
+  background:linear-gradient(145deg,#263a52,#1b293b);
+  border:1px solid #ffffff12;border-radius:27px;padding:22px 18px;
+  text-align:center;position:relative;overflow:hidden;
 }
-.glow{
- position:absolute;width:220px;height:220px;border-radius:50%;
- background:#657bff33;filter:blur(35px)
+.panda-card:before{
+ content:"";position:absolute;width:230px;height:230px;border-radius:50%;
+ background:#76e5c110;left:50%;top:25px;transform:translateX(-50%);
 }
-.panda{width:230px;position:relative;z-index:1;
- animation:float 2.4s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(5px)}50%{transform:translateY(-13px)}}
-.armL{transform-origin:65px 170px;animation:wave 2s ease-in-out infinite}
-.armR{transform-origin:165px 170px;animation:wave 2s ease-in-out infinite reverse}
-@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-17deg)}}
-.eye{animation:blink 4s infinite}
-@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}
-.mood{font-size:23px;font-weight:bold}
-.status{font-size:12px;color:#9baed3;margin-top:8px}
-.card{
- background:linear-gradient(145deg,#192746,#111a30);
- border:1px solid #344878;border-radius:23px;padding:22px;margin-top:23px;
- box-shadow:0 10px 35px #0005
-}
-.label{font-size:11px;color:#9aadd5;letter-spacing:2px}
-.bpm{font-size:52px;font-weight:bold;margin:10px}
-.unit{font-size:12px;color:#9aadd5}
-.connection{font-size:11px;color:#ffc66e;margin-top:15px}
-.footer{font-size:10px;color:#63769f;margin-top:25px;letter-spacing:2px}
+.panda-wrap{height:190px;display:flex;align-items:center;justify-content:center;position:relative}
+.panda{width:175px;animation:bob 3s ease-in-out infinite;transform-origin:center}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.panda.jump{animation:jump .55s ease-in-out infinite}
+@keyframes jump{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(3deg)}}
+.panda.sleep{animation:sleep 3s ease-in-out infinite}
+@keyframes sleep{0%,100%{transform:rotate(-3deg) translateY(5px)}50%{transform:rotate(3deg) translateY(8px)}}
+.panda svg{width:100%;height:100%}
+.mood{font-size:20px;font-weight:800;margin-top:2px}
+.mood-sub{font-size:12px;color:#b5c4d6;margin-top:5px}
+.mood-pill{display:inline-block;margin-top:13px;padding:7px 13px;border-radius:30px;
+ background:#ffffff12;color:var(--mint);font-size:11px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.card{background:var(--panel);border:1px solid #ffffff0d;border-radius:20px;padding:17px}
+.card-label{font-size:11px;color:var(--muted);letter-spacing:.5px}
+.heart{font-size:35px;font-weight:800;margin-top:10px;letter-spacing:-1px}
+.unit{font-size:12px;color:var(--muted);font-weight:500}
+.metric{font-size:26px;font-weight:800;margin-top:13px}
+.metric small{font-size:12px;color:var(--muted);font-weight:500}
+.heart-icon{color:#ff8196;font-size:17px}
+.section{margin-top:22px}
+.section-title{font-size:14px;font-weight:750;margin-bottom:11px}
+.info{background:var(--panel);border:1px solid #ffffff0d;border-radius:18px;padding:16px}
+.info-row{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}
+.info-row strong{color:var(--white);font-weight:650}
+.progress{height:6px;border-radius:10px;background:#ffffff12;margin-top:13px;overflow:hidden}
+.progress span{display:block;width:0;height:100%;background:var(--mint);border-radius:10px}
+.footer{text-align:center;color:#718198;font-size:10px;margin-top:24px;line-height:1.7}
+@media(max-width:360px){h1{font-size:23px}.panda-wrap{height:165px}}
 </style>
 </head>
 <body>
 <div class="app">
- <div class="top"><span>● OKHVA SYSTEM</span><span id="clock">--:--</span></div>
- <h1>OKHVA RUNNER</h1>
- <div class="sub">YOUR LITTLE COMPANION</div>
+<header>
+  <div class="brand">OKHVA <span>RUNNER</span></div>
+  <div class="status"><i class="dot"></i><span id="connection">Menunggu jam</span></div>
+</header>
 
- <div class="stage">
-  <div class="glow"></div>
-  <svg class="panda" viewBox="0 0 230 250" xmlns="http://www.w3.org/2000/svg">
-   <defs>
-    <linearGradient id="fur" x2="0" y2="1">
-     <stop stop-color="#fff"/><stop offset="1" stop-color="#cbd5ed"/>
-    </linearGradient>
-   </defs>
-   <!-- ears -->
-   <circle cx="58" cy="57" r="30" fill="#171b2c"/>
-   <circle cx="172" cy="57" r="30" fill="#171b2c"/>
-   <!-- body -->
-   <ellipse cx="115" cy="190" rx="68" ry="55" fill="url(#fur)"/>
-   <ellipse cx="115" cy="194" rx="30" ry="35" fill="#f4f6ff"/>
-   <!-- arms -->
-   <g class="armL"><ellipse cx="53" cy="173" rx="21" ry="38" fill="#202638" transform="rotate(25 53 173)"/></g>
-   <g class="armR"><ellipse cx="177" cy="173" rx="21" ry="38" fill="#202638" transform="rotate(-25 177 173)"/></g>
-   <!-- face -->
-   <circle cx="115" cy="105" r="75" fill="url(#fur)"/>
-   <!-- eye patches -->
-   <ellipse cx="83" cy="103" rx="22" ry="30" fill="#202638" transform="rotate(25 83 103)"/>
-   <ellipse cx="147" cy="103" rx="22" ry="30" fill="#202638" transform="rotate(-25 147 103)"/>
-   <!-- eyes -->
-   <g class="eye">
-    <ellipse cx="88" cy="105" rx="7" ry="10" fill="white"/>
-    <ellipse cx="142" cy="105" rx="7" ry="10" fill="white"/>
-    <circle cx="90" cy="107" r="4" fill="#151a28"/>
-    <circle cx="144" cy="107" r="4" fill="#151a28"/>
-   </g>
-   <!-- cheeks -->
-   <ellipse cx="65" cy="133" rx="11" ry="6" fill="#ff9cae" opacity=".65"/>
-   <ellipse cx="165" cy="133" rx="11" ry="6" fill="#ff9cae" opacity=".65"/>
-   <!-- nose and smile -->
-   <ellipse cx="115" cy="127" rx="8" ry="6" fill="#171b29"/>
-   <path d="M115 133 Q105 146 96 136 M115 133 Q125 146 134 136"
-    fill="none" stroke="#252b3c" stroke-width="3" stroke-linecap="round"/>
-  </svg>
- </div>
+<div class="greeting" id="date">Selamat datang</div>
+<h1 id="clock">00:00</h1>
 
- <div class="mood" id="mood">Senang menemanimu!</div>
- <div class="status" id="status">Panda siap menemani aktivitasmu ❤️</div>
+<section class="panda-card">
+  <div class="panda-wrap">
+    <div class="panda" id="panda">
+      <svg viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="55" cy="48" rx="34" ry="37" fill="#111a28"/>
+        <ellipse cx="165" cy="48" rx="34" ry="37" fill="#111a28"/>
+        <ellipse cx="110" cy="112" rx="84" ry="82" fill="#f7f8f4"/>
+        <ellipse cx="77" cy="106" rx="21" ry="29" transform="rotate(25 77 106)" fill="#182334"/>
+        <ellipse cx="143" cy="106" rx="21" ry="29" transform="rotate(-25 143 106)" fill="#182334"/>
+        <ellipse cx="83" cy="105" rx="5" ry="8" fill="white"/>
+        <ellipse cx="137" cy="105" rx="5" ry="8" fill="white"/>
+        <ellipse cx="110" cy="135" rx="12" ry="9" fill="#182334"/>
+        <path d="M110 143 Q98 157 88 146 M110 143 Q122 157 132 146" fill="none" stroke="#182334" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="49" cy="140" rx="13" ry="7" fill="#f4a8ad" opacity=".65"/>
+        <ellipse cx="171" cy="140" rx="13" ry="7" fill="#f4a8ad" opacity=".65"/>
+        <ellipse cx="110" cy="188" rx="48" ry="20" fill="#f7f8f4"/>
+        <ellipse cx="68" cy="181" rx="19" ry="12" fill="#182334"/>
+        <ellipse cx="152" cy="181" rx="19" ry="12" fill="#182334"/>
+      </svg>
+    </div>
+  </div>
+  <div class="mood" id="mood">Hai, aku OKHVA!</div>
+  <div class="mood-sub" id="moodText">Siap menemani aktivitasmu hari ini</div>
+  <div class="mood-pill" id="moodPill">MENUNGGU DATA</div>
+</section>
 
- <div class="card">
-  <div class="label">HEART RATE</div>
-  <div class="bpm" id="bpm">--</div>
-  <div class="unit">BPM</div>
-  <div class="connection" id="connection">● MENUNGGU SENSOR JAM</div>
- </div>
- <div class="footer">OKHVA RUNNER · COMPANION MODE</div>
+<div class="grid">
+  <div class="card">
+    <div class="card-label"><span class="heart-icon">♥</span> HEART RATE</div>
+    <div class="heart"><span id="bpm">--</span> <span class="unit">BPM</span></div>
+  </div>
+  <div class="card">
+    <div class="card-label">◷ AKTIVITAS</div>
+    <div class="metric" id="activity">--</div>
+    <div class="unit">Status aktivitas</div>
+  </div>
 </div>
-<script>
-function updateClock(){
- document.getElementById("clock").textContent=
- new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
-}
-setInterval(updateClock,1000);updateClock();
 
-window.OKHVA={
- receiveHeartRate(value,activity){
-  const bpm=Number(value);
-  if(!Number.isFinite(bpm)||bpm<30||bpm>240)return;
-  document.getElementById("bpm").textContent=bpm;
-  document.getElementById("connection").textContent="● DATA DITERIMA";
-  if(activity==="active"||bpm>=120){
-   document.getElementById("mood").textContent="Semangat!";
-   document.getElementById("status").textContent="Kamu terlihat sedang aktif!";
-  }else if(bpm<60){
-   document.getElementById("mood").textContent="Mode santai";
-   document.getElementById("status").textContent="Panda menemanimu beristirahat";
-  }else{
-   document.getElementById("mood").textContent="Senang menemanimu!";
-   document.getElementById("status").textContent="Tetap semangat hari ini ❤️";
+<div class="section">
+  <div class="section-title">STATUS PERANGKAT</div>
+  <div class="info">
+    <div class="info-row"><span>Perangkat</span><strong>itel ISW-020 Ultra</strong></div>
+    <div class="info-row" style="margin-top:12px"><span>Koneksi sensor</span><strong id="sensorStatus">Belum terhubung</strong></div>
+    <div class="info-row" style="margin-top:12px"><span>Pembaruan terakhir</span><strong id="lastUpdate">Belum ada data</strong></div>
+    <div class="progress"><span id="progress"></span></div>
+  </div>
+</div>
+
+<div class="footer">
+  OKHVA RUNNER · YOUR DAILY COMPANION<br>
+  Data sensor akan muncul setelah sumber data jam berhasil dihubungkan.
+</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function updateClock(){
+  const now = new Date();
+  $('clock').textContent = now.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  $('date').textContent = now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+updateClock();
+setInterval(updateClock,1000);
+
+function receiveHeartRate(value, activity){
+  const bpm = Number(value);
+  if(!Number.isFinite(bpm) || bpm < 1 || bpm > 250) return false;
+
+  $('bpm').textContent = Math.round(bpm);
+  $('connection').textContent = 'Data diterima';
+  $('sensorStatus').textContent = 'Data masuk';
+  $('lastUpdate').textContent = new Date().toLocaleTimeString('id-ID');
+  $('progress').style.width = Math.min(100,bpm/180*100)+'%';
+
+  const panda = $('panda');
+  panda.className = 'panda';
+
+  if(activity === 'active' || bpm >= 120){
+    $('mood').textContent = 'Ayo, semangat!';
+    $('moodText').textContent = 'Kamu sedang aktif. Terus bergerak!';
+    $('moodPill').textContent = 'MODE AKTIF';
+    $('activity').textContent = 'Aktif';
+    panda.classList.add('jump');
+  } else if(bpm < 60){
+    $('mood').textContent = 'Waktunya santai';
+    $('moodText').textContent = 'Panda sedang menikmati waktu tenang';
+    $('moodPill').textContent = 'MODE TENANG';
+    $('activity').textContent = 'Istirahat';
+    panda.classList.add('sleep');
+  } else {
+    $('mood').textContent = 'Kamu hebat!';
+    $('moodText').textContent = 'Panda senang menemani harimu';
+    $('moodPill').textContent = 'MODE NORMAL';
+    $('activity').textContent = activity || 'Normal';
   }
- }
-};
+  return true;
+}
+
+window.OKHVA = {receiveHeartRate};
 </script>
 </body>
 </html>
