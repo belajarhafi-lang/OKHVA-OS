@@ -177,4 +177,45 @@ function receiveHeartRate(value, activity){
 window.OKHVA = {receiveHeartRate};
 </script>
 </body>
+<button id="connectWatch" style="width:100%;padding:16px;margin-top:20px;border:0;border-radius:15px;background:#76e5c1;color:#101827;font-weight:bold;font-size:15px">
+  HUBUNGKAN JAM BLUETOOTH
+</button>
+<p id="bleMessage" style="text-align:center;color:#91a0b5;font-size:12px"></p>
+
+<script>
+document.getElementById('connectWatch').onclick = async () => {
+  const message = document.getElementById('bleMessage');
+  try {
+    message.textContent = 'Mencari jam...';
+
+    const device = await navigator.bluetooth.requestDevice({
+      acceptAllDevices: true,
+      optionalServices: [0x180D]
+    });
+
+    message.textContent = 'Menghubungkan ke ' + device.name + '...';
+
+    const server = await device.gatt.connect();
+    const service = await server.getPrimaryService(0x180D);
+    const characteristic = await service.getCharacteristic(0x2A37);
+
+    await characteristic.startNotifications();
+
+    characteristic.addEventListener('characteristicvaluechanged', event => {
+      const data = event.target.value;
+      const flags = data.getUint8(0);
+      const bpm = flags & 1
+        ? data.getUint16(1, true)
+        : data.getUint8(1);
+
+      window.OKHVA.receiveHeartRate(bpm);
+    });
+
+    message.textContent = 'Terhubung: ' + device.name;
+  } catch (error) {
+    message.textContent = 'Belum berhasil: ' + error.message;
+  }
+};
+</script>
+
 </html>
