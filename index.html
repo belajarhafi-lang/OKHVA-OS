@@ -3,219 +3,172 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
 <title>OKHVA RUNNER</title>
 <style>
-:root {
-  --bg:#101827; --panel:#1b2739; --muted:#91a0b5;
-  --white:#f4f7fb; --mint:#76e5c1; --blue:#82b7ff;
-}
 *{box-sizing:border-box}
-body{
-  margin:0;background:radial-gradient(circle at 50% -10%,#293c57 0,#101827 48%);
-  color:var(--white);font-family:Inter,system-ui,Arial,sans-serif;
-  min-height:100vh;padding:24px 16px 40px;
-}
-.app{max-width:490px;margin:auto}
+body{margin:0;padding:22px 16px 40px;background:#101827;color:#f4f7fb;font-family:Arial,sans-serif}
+.app{max-width:470px;margin:auto}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.brand{font-size:19px;font-weight:850;letter-spacing:2px}
-.brand span{color:var(--mint)}
-.status{font-size:11px;color:var(--muted);background:#ffffff0c;padding:8px 11px;border-radius:20px}
-.dot{display:inline-block;width:7px;height:7px;background:#f4b75d;border-radius:50%;margin-right:6px}
-.greeting{color:var(--muted);font-size:13px}
-h1{font-size:27px;margin:5px 0 20px;letter-spacing:-.7px}
-.panda-card{
-  background:linear-gradient(145deg,#263a52,#1b293b);
-  border:1px solid #ffffff12;border-radius:27px;padding:22px 18px;
-  text-align:center;position:relative;overflow:hidden;
-}
-.panda-card:before{
- content:"";position:absolute;width:230px;height:230px;border-radius:50%;
- background:#76e5c110;left:50%;top:25px;transform:translateX(-50%);
-}
-.panda-wrap{height:190px;display:flex;align-items:center;justify-content:center;position:relative}
-.panda{width:175px;animation:bob 3s ease-in-out infinite;transform-origin:center}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.panda.jump{animation:jump .55s ease-in-out infinite}
-@keyframes jump{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(3deg)}}
-.panda.sleep{animation:sleep 3s ease-in-out infinite}
-@keyframes sleep{0%,100%{transform:rotate(-3deg) translateY(5px)}50%{transform:rotate(3deg) translateY(8px)}}
-.panda svg{width:100%;height:100%}
-.mood{font-size:20px;font-weight:800;margin-top:2px}
-.mood-sub{font-size:12px;color:#b5c4d6;margin-top:5px}
-.mood-pill{display:inline-block;margin-top:13px;padding:7px 13px;border-radius:30px;
- background:#ffffff12;color:var(--mint);font-size:11px;font-weight:700}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
-.card{background:var(--panel);border:1px solid #ffffff0d;border-radius:20px;padding:17px}
-.card-label{font-size:11px;color:var(--muted);letter-spacing:.5px}
-.heart{font-size:35px;font-weight:800;margin-top:10px;letter-spacing:-1px}
-.unit{font-size:12px;color:var(--muted);font-weight:500}
-.metric{font-size:26px;font-weight:800;margin-top:13px}
-.metric small{font-size:12px;color:var(--muted);font-weight:500}
-.heart-icon{color:#ff8196;font-size:17px}
-.section{margin-top:22px}
-.section-title{font-size:14px;font-weight:750;margin-bottom:11px}
-.info{background:var(--panel);border:1px solid #ffffff0d;border-radius:18px;padding:16px}
-.info-row{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}
-.info-row strong{color:var(--white);font-weight:650}
-.progress{height:6px;border-radius:10px;background:#ffffff12;margin-top:13px;overflow:hidden}
-.progress span{display:block;width:0;height:100%;background:var(--mint);border-radius:10px}
-.footer{text-align:center;color:#718198;font-size:10px;margin-top:24px;line-height:1.7}
-@media(max-width:360px){h1{font-size:23px}.panda-wrap{height:165px}}
+.brand{font-size:20px;font-weight:900;letter-spacing:2px}
+.brand span{color:#76e5c1}
+.status{font-size:11px;color:#f4b75d}
+h1{font-size:27px;margin:8px 0 20px}
+.muted{color:#91a0b5;font-size:12px}
+.panel{background:#1b293b;border:1px solid #ffffff12;border-radius:23px;padding:20px;margin-bottom:14px}
+.panda{text-align:center;font-size:100px;line-height:1.5;animation:bob 2.5s infinite ease-in-out}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.mood{text-align:center;font-size:20px;font-weight:bold}
+.moodText{text-align:center;color:#91a0b5;font-size:12px;margin-top:7px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.number{font-size:35px;font-weight:800;margin-top:12px}
+.unit{font-size:12px;color:#91a0b5}
+button{width:100%;border:0;border-radius:15px;padding:16px;font-size:14px;font-weight:800;cursor:pointer}
+#connect{background:#76e5c1;color:#101827}
+#disconnect{background:#34445b;color:white;margin-top:9px}
+#message{font-size:12px;color:#91a0b5;text-align:center;line-height:1.6;margin:14px 0 0;overflow-wrap:anywhere}
+.row{display:flex;justify-content:space-between;font-size:12px;margin:10px 0;color:#91a0b5}
+.row strong{color:#f4f7fb}
+footer{text-align:center;color:#718198;font-size:10px;margin-top:24px}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
-  <div class="brand">OKHVA <span>RUNNER</span></div>
-  <div class="status"><i class="dot"></i><span id="connection">Menunggu jam</span></div>
+ <div class="brand">OKHVA <span>RUNNER</span></div>
+ <div class="status" id="status">● BELUM TERHUBUNG</div>
 </header>
 
-<div class="greeting" id="date">Selamat datang</div>
+<div class="muted" id="date"></div>
 <h1 id="clock">00:00</h1>
 
-<section class="panda-card">
-  <div class="panda-wrap">
-    <div class="panda" id="panda">
-      <svg viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="55" cy="48" rx="34" ry="37" fill="#111a28"/>
-        <ellipse cx="165" cy="48" rx="34" ry="37" fill="#111a28"/>
-        <ellipse cx="110" cy="112" rx="84" ry="82" fill="#f7f8f4"/>
-        <ellipse cx="77" cy="106" rx="21" ry="29" transform="rotate(25 77 106)" fill="#182334"/>
-        <ellipse cx="143" cy="106" rx="21" ry="29" transform="rotate(-25 143 106)" fill="#182334"/>
-        <ellipse cx="83" cy="105" rx="5" ry="8" fill="white"/>
-        <ellipse cx="137" cy="105" rx="5" ry="8" fill="white"/>
-        <ellipse cx="110" cy="135" rx="12" ry="9" fill="#182334"/>
-        <path d="M110 143 Q98 157 88 146 M110 143 Q122 157 132 146" fill="none" stroke="#182334" stroke-width="3" stroke-linecap="round"/>
-        <ellipse cx="49" cy="140" rx="13" ry="7" fill="#f4a8ad" opacity=".65"/>
-        <ellipse cx="171" cy="140" rx="13" ry="7" fill="#f4a8ad" opacity=".65"/>
-        <ellipse cx="110" cy="188" rx="48" ry="20" fill="#f7f8f4"/>
-        <ellipse cx="68" cy="181" rx="19" ry="12" fill="#182334"/>
-        <ellipse cx="152" cy="181" rx="19" ry="12" fill="#182334"/>
-      </svg>
-    </div>
-  </div>
-  <div class="mood" id="mood">Hai, aku OKHVA!</div>
-  <div class="mood-sub" id="moodText">Siap menemani aktivitasmu hari ini</div>
-  <div class="mood-pill" id="moodPill">MENUNGGU DATA</div>
-</section>
+<div class="panel">
+ <div class="panda" id="panda">🐼</div>
+ <div class="mood" id="mood">Hai! Aku OKHVA</div>
+ <div class="moodText" id="moodText">Ayo mulai aktivitasmu hari ini</div>
+</div>
 
 <div class="grid">
-  <div class="card">
-    <div class="card-label"><span class="heart-icon">♥</span> HEART RATE</div>
-    <div class="heart"><span id="bpm">--</span> <span class="unit">BPM</span></div>
-  </div>
-  <div class="card">
-    <div class="card-label">◷ AKTIVITAS</div>
-    <div class="metric" id="activity">--</div>
-    <div class="unit">Status aktivitas</div>
-  </div>
+ <div class="panel">
+  <div class="muted">♥ HEART RATE</div>
+  <div class="number"><span id="bpm">--</span></div>
+  <div class="unit">BPM</div>
+ </div>
+ <div class="panel">
+  <div class="muted">AKTIVITAS</div>
+  <div class="number" id="activity">--</div>
+  <div class="unit">Status saat ini</div>
+ </div>
 </div>
 
-<div class="section">
-  <div class="section-title">STATUS PERANGKAT</div>
-  <div class="info">
-    <div class="info-row"><span>Perangkat</span><strong>itel ISW-020 Ultra</strong></div>
-    <div class="info-row" style="margin-top:12px"><span>Koneksi sensor</span><strong id="sensorStatus">Belum terhubung</strong></div>
-    <div class="info-row" style="margin-top:12px"><span>Pembaruan terakhir</span><strong id="lastUpdate">Belum ada data</strong></div>
-    <div class="progress"><span id="progress"></span></div>
-  </div>
+<div class="panel">
+ <button id="connect">HUBUNGKAN JAM BLUETOOTH</button>
+ <button id="disconnect">PUTUSKAN KONEKSI</button>
+ <p id="message">Tekan tombol untuk mencari perangkat Bluetooth.</p>
 </div>
 
-<div class="footer">
-  OKHVA RUNNER · YOUR DAILY COMPANION<br>
-  Data sensor akan muncul setelah sumber data jam berhasil dihubungkan.
+<div class="panel">
+ <div class="row"><span>Perangkat</span><strong id="deviceName">Belum ada</strong></div>
+ <div class="row"><span>Koneksi</span><strong id="connection">Terputus</strong></div>
+ <div class="row"><span>Data terakhir</span><strong id="updated">Belum ada</strong></div>
+ <div class="row"><span>Sensor</span><strong>Bluetooth LE</strong></div>
 </div>
+
+<footer>OKHVA RUNNER · YOUR DAILY COMPANION</footer>
 </div>
 
 <script>
-const $ = id => document.getElementById(id);
+const el=id=>document.getElementById(id);
+let device=null;
+let server=null;
+let characteristic=null;
 
-function updateClock(){
-  const now = new Date();
-  $('clock').textContent = now.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
-  $('date').textContent = now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function clock(){
+ const d=new Date();
+ el('clock').textContent=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+ el('date').textContent=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 }
-updateClock();
-setInterval(updateClock,1000);
+clock();
+setInterval(clock,1000);
 
-function receiveHeartRate(value, activity){
-  const bpm = Number(value);
-  if(!Number.isFinite(bpm) || bpm < 1 || bpm > 250) return false;
+function say(text){el('message').textContent=text;}
 
-  $('bpm').textContent = Math.round(bpm);
-  $('connection').textContent = 'Data diterima';
-  $('sensorStatus').textContent = 'Data masuk';
-  $('lastUpdate').textContent = new Date().toLocaleTimeString('id-ID');
-  $('progress').style.width = Math.min(100,bpm/180*100)+'%';
-
-  const panda = $('panda');
-  panda.className = 'panda';
-
-  if(activity === 'active' || bpm >= 120){
-    $('mood').textContent = 'Ayo, semangat!';
-    $('moodText').textContent = 'Kamu sedang aktif. Terus bergerak!';
-    $('moodPill').textContent = 'MODE AKTIF';
-    $('activity').textContent = 'Aktif';
-    panda.classList.add('jump');
-  } else if(bpm < 60){
-    $('mood').textContent = 'Waktunya santai';
-    $('moodText').textContent = 'Panda sedang menikmati waktu tenang';
-    $('moodPill').textContent = 'MODE TENANG';
-    $('activity').textContent = 'Istirahat';
-    panda.classList.add('sleep');
-  } else {
-    $('mood').textContent = 'Kamu hebat!';
-    $('moodText').textContent = 'Panda senang menemani harimu';
-    $('moodPill').textContent = 'MODE NORMAL';
-    $('activity').textContent = activity || 'Normal';
-  }
-  return true;
+function updateHeartRate(bpm){
+ el('bpm').textContent=bpm;
+ el('updated').textContent=new Date().toLocaleTimeString('id-ID');
+ if(bpm>=120){
+  el('panda').textContent='🐼';
+  el('mood').textContent='Ayo, semangat!';
+  el('moodText').textContent='Kamu sedang aktif bergerak!';
+  el('activity').textContent='Aktif';
+ }else if(bpm<60){
+  el('mood').textContent='Waktunya santai';
+  el('moodText').textContent='Panda sedang beristirahat';
+  el('activity').textContent='Santai';
+ }else{
+  el('mood').textContent='Kamu hebat!';
+  el('moodText').textContent='Panda senang menemani harimu';
+  el('activity').textContent='Normal';
+ }
 }
 
-window.OKHVA = {receiveHeartRate};
+function disconnected(){
+ el('status').textContent='● TERPUTUS';
+ el('status').style.color='#f4b75d';
+ el('connection').textContent='Terputus';
+ say('Koneksi Bluetooth terputus. Tekan tombol untuk mencoba lagi.');
+}
+
+async function connectWatch(){
+ if(!navigator.bluetooth){
+  say('Bluetooth Web tidak tersedia. Pastikan halaman dibuka melalui Bluefy.');
+  return;
+ }
+ try{
+  el('connect').disabled=true;
+  say('Mencari perangkat Bluetooth. Pilih jam jika muncul...');
+  device=await navigator.bluetooth.requestDevice({
+   acceptAllDevices:true,
+   optionalServices:[0x180D]
+  });
+
+  el('deviceName').textContent=device.name||'Perangkat ditemukan';
+  device.addEventListener('gattserverdisconnected',disconnected);
+
+  say('Perangkat ditemukan. Menghubungkan...');
+  server=await device.gatt.connect();
+
+  say('Mencari sensor detak jantung standar...');
+  const service=await server.getPrimaryService(0x180D);
+  characteristic=await service.getCharacteristic(0x2A37);
+
+  await characteristic.startNotifications();
+  characteristic.addEventListener('characteristicvaluechanged',event=>{
+   const data=event.target.value;
+   const flags=data.getUint8(0);
+   const bpm=(flags&1)?data.getUint16(1,true):data.getUint8(1);
+   updateHeartRate(bpm);
+  });
+
+  el('status').textContent='● TERHUBUNG';
+  el('status').style.color='#76e5c1';
+  el('connection').textContent='Terhubung';
+  say('Terhubung! Menunggu data detak jantung dari jam.');
+ }catch(error){
+  console.error(error);
+  say('Gagal: '+error.message+'. Jika sensor tidak ditemukan, jam mungkin memakai protokol Bluetooth khusus.');
+  if(server&&server.connected)server.disconnect();
+ }finally{
+  el('connect').disabled=false;
+ }
+}
+
+el('connect').addEventListener('click',connectWatch);
+el('disconnect').addEventListener('click',()=>{
+ if(device&&device.gatt&&device.gatt.connected)device.gatt.disconnect();
+ else say('Belum ada koneksi aktif.');
+});
 </script>
 </body>
-<button id="connectWatch" style="width:100%;padding:16px;margin-top:20px;border:0;border-radius:15px;background:#76e5c1;color:#101827;font-weight:bold;font-size:15px">
-  HUBUNGKAN JAM BLUETOOTH
-</button>
-<p id="bleMessage" style="text-align:center;color:#91a0b5;font-size:12px"></p>
-
-<script>
-document.getElementById('connectWatch').onclick = async () => {
-  const message = document.getElementById('bleMessage');
-  try {
-    message.textContent = 'Mencari jam...';
-
-    const device = await navigator.bluetooth.requestDevice({
-      acceptAllDevices: true,
-      optionalServices: [0x180D]
-    });
-
-    message.textContent = 'Menghubungkan ke ' + device.name + '...';
-
-    const server = await device.gatt.connect();
-    const service = await server.getPrimaryService(0x180D);
-    const characteristic = await service.getCharacteristic(0x2A37);
-
-    await characteristic.startNotifications();
-
-    characteristic.addEventListener('characteristicvaluechanged', event => {
-      const data = event.target.value;
-      const flags = data.getUint8(0);
-      const bpm = flags & 1
-        ? data.getUint16(1, true)
-        : data.getUint8(1);
-
-      window.OKHVA.receiveHeartRate(bpm);
-    });
-
-    message.textContent = 'Terhubung: ' + device.name;
-  } catch (error) {
-    message.textContent = 'Belum berhasil: ' + error.message;
-  }
-};
-</script>
-
 </html>
